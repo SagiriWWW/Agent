@@ -477,3 +477,12 @@ for _schema in OPENAI_TOOL_SCHEMAS:
             "type": "integer", "enum": [1], "default": 1,
             "description": "Tool contract version; omission selects v1.",
         }
+
+
+# Independent, read-only knowledge retrieval; shared contract with chat tools.
+from aircraft_agent.knowledge.models import SearchInput, TOOL_DESCRIPTION
+OPENAI_TOOL_SCHEMAS.append({"type": "function", "name": "search_fault_knowledge",
+                            "description": TOOL_DESCRIPTION, "parameters": SearchInput.model_json_schema()})
+TOOLBOX_CATALOG.append({"name": "search_fault_knowledge", "category": "knowledge",
+                        "label": "故障知识检索", "role": TOOL_DESCRIPTION,
+                        "trust_boundary": "原始来源片段；检索相关性不等于故障因果证据。"})

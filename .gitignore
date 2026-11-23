@@ -33,3 +33,6 @@ __pycache__/
 build/
 dist/
 *.egg-info/
+
+# Local corpora, indexes, and acquired flight data are not part of this release.
+/data/

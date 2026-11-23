@@ -36,6 +36,7 @@ from aircraft_agent.evidence.chain import EvidenceStore
 from aircraft_agent.evidence.verification import HTTP_STATUS, verify_run_evidence
 from aircraft_agent.interface.evidence_page import evidence_page_body, evidence_url
 from aircraft_agent.interface.progress_page import progress_page_body
+from aircraft_agent.interface.chat_page import PAGE as WORKBENCH_PAGE, chat_router
 from aircraft_agent.interface.report_page import render_saved_report
 from aircraft_agent.common.models import StoredFile
 from aircraft_agent.telemetry.reporting import markdown_to_html
@@ -87,6 +88,7 @@ pre{white-space:pre-wrap;background:#0f172a;color:#e2e8f0;border-radius:8px;padd
 def _page(title: str, body: str, actions: str = "") -> str:
     nav = (
         '<div class="nav">'
+        '<a class="button-link secondary" href="/chat">分析对话</a>'
         '<a class="button-link secondary" href="/">控制台</a>'
         '<a class="button-link secondary" href="/demo-ui">标准演示</a>'
         '<a class="button-link secondary" href="/runs/new">客户数据分析</a>'
@@ -137,11 +139,16 @@ def _artifact_links(run_id: str, names: list[str]) -> str:
 
 
 @app.get("/", response_class=HTMLResponse)
+def workbench_home() -> str:
+    return WORKBENCH_PAGE
+
+
+@app.get("/legacy-console", response_class=HTMLResponse)
 def dashboard() -> str:
     body = """
     <section class="panel"><h2>飞行遥测智能分析平台</h2>
     <p class="muted">以 Agent 为主结构，调度本地工具箱完成数据画像、规则校验、映射复核、关联挖掘、可视化报告和证据链。</p>
-    <div class="actions"><a class="button-link primary" href="/public-data">公开数据与真实模型</a><a class="button-link secondary" href="/runs/new">客户数据分析</a><a class="button-link secondary" href="/demo-ui">标准演示场景</a><a class="button-link secondary" href="/batch-ui">批量验收</a></div></section>
+    <div class="actions"><a class="button-link primary" href="/chat">开始分析对话</a><a class="button-link secondary" href="/public-data">公开数据与真实模型</a><a class="button-link secondary" href="/runs/new">客户数据分析</a><a class="button-link secondary" href="/demo-ui">标准演示场景</a><a class="button-link secondary" href="/batch-ui">批量验收</a></div></section>
     """
     return _page("飞行遥测智能分析平台", body)
 
@@ -827,3 +834,6 @@ def rule_versions_page(candidate_batch_id: str = "") -> str:
 def rule_versions_compare(base_batch_id: str, candidate_batch_id: str) -> str:
     comparison = compare_batch_rule_versions(settings.storage_dir, base_batch_id, candidate_batch_id)
     return _page("规则版本对比", f"<section class='panel'>{_json_block(comparison)}</section>")
+
+
+app.include_router(chat_router(lambda: store, lambda: settings, _rehydrate_run_context))

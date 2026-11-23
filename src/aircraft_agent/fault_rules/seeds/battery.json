@@ -1,0 +1,162 @@
+[
+  {
+    "rule_id": "px4_battery_failsafe",
+    "rule_name": "PX4 Battery Failsafe (complete mechanism, unsupported)",
+    "system": "electrical",
+    "component": "battery",
+    "fault_type": "battery_protection",
+    "rule_category": "official_protection",
+    "source_type": "px4_official",
+    "applicable_flight_controller": [
+      "PX4"
+    ],
+    "applicable_firmware_version": [
+      "1555f2bd2229544c43966ab5f94879c41d8e1e01"
+    ],
+    "conditions": {
+      "kind": "relation",
+      "condition_id": "official_battery_state_machine"
+    },
+    "threshold": [],
+    "duration": [],
+    "severity": "unknown",
+    "evidence_sources": [
+      {
+        "source_id": "px4_failsafe.cpp",
+        "location": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.14.4/src/modules/commander/failsafe/failsafe.cpp",
+        "version": "v1.14.4",
+        "sha256": "d169dec1bdbff181bc2a152a2f445d47488f3fc7318448fffa9bffff22dbd70a",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "source_id": "px4_battery.cpp",
+        "location": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.14.4/src/lib/battery/battery.cpp",
+        "version": "v1.14.4",
+        "sha256": "9a674c81ae84f5cfc1b2feef9ff89397343042e53f3af9e96faa55ce7348751b",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "source_id": "px4_BatteryStatus.msg",
+        "location": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.14.4/msg/BatteryStatus.msg",
+        "version": "v1.14.4",
+        "sha256": "92280868c1059155803b572ff08bd04a8e6cc4c7412150ee60191fa32e418cf7",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "source_id": "px4_battery_params.yaml",
+        "location": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.14.4/src/lib/battery/module.yaml",
+        "version": "v1.14.4",
+        "sha256": "0554383bd45bb7dcc19be380dbb4eec9b56d49de7020d423ab390b6866661967",
+        "license": "BSD-3-Clause"
+      },
+      {
+        "source_id": "px4_commander_params.c",
+        "location": "https://raw.githubusercontent.com/PX4/PX4-Autopilot/v1.14.4/src/modules/commander/commander_params.c",
+        "version": "v1.14.4",
+        "sha256": "2d8d82aa5e521864e71e36af0cf30fe53e2b28923c156e211d3c399ab716223b",
+        "license": "BSD-3-Clause"
+      }
+    ],
+    "verification_status": {
+      "status": "source_checked",
+      "evidence_refs": [
+        "px4_failsafe.cpp",
+        "px4_battery.cpp",
+        "px4_BatteryStatus.msg",
+        "px4_battery_params.yaml",
+        "px4_commander_params.c"
+      ],
+      "scope": "Source inspection only; state machine, parameter resolution, actions and recovery not executable",
+      "limitations": [
+        "UNSUPPORTED: complete official mechanism is not representable by current engine",
+        "No live-flight or physical-fault validation"
+      ]
+    },
+    "version": "v1.14.4",
+    "enabled": false
+  },
+  {
+    "rule_id": "ap_battery_failsafe",
+    "rule_name": "ArduPilot Battery Failsafe (complete mechanism, unsupported)",
+    "system": "electrical",
+    "component": "battery",
+    "fault_type": "battery_protection",
+    "rule_category": "official_protection",
+    "source_type": "ardupilot_official",
+    "applicable_flight_controller": [
+      "ArduPilot"
+    ],
+    "applicable_firmware_version": [
+      "2a3dc4b7bf2507120f7378a7b2fde73185e0c325"
+    ],
+    "conditions": {
+      "kind": "relation",
+      "condition_id": "official_battery_state_machine"
+    },
+    "threshold": [],
+    "duration": [],
+    "severity": "unknown",
+    "evidence_sources": [
+      {
+        "source_id": "ap_backend.cpp",
+        "location": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.5.7/libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp",
+        "version": "Copter-4.5.7",
+        "sha256": "133e3561f87e844fe94fff0e3f0692f998ce1ac26307ba96335dfe67703a8e01",
+        "license": "GPL-3.0-or-later"
+      },
+      {
+        "source_id": "ap_params.cpp",
+        "location": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.5.7/libraries/AP_BattMonitor/AP_BattMonitor_Params.cpp",
+        "version": "Copter-4.5.7",
+        "sha256": "d59c63dab678ab333632bbb706e492a1a4dfa6159acfed3a0134993416f18090",
+        "license": "GPL-3.0-or-later"
+      },
+      {
+        "source_id": "ap_monitor.cpp",
+        "location": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.5.7/libraries/AP_BattMonitor/AP_BattMonitor.cpp",
+        "version": "Copter-4.5.7",
+        "sha256": "cef82e7231e424befec7b98aab57b591a6a5f4ddb51414659dad1e37288df9a1",
+        "license": "GPL-3.0-or-later"
+      },
+      {
+        "source_id": "ap_events.cpp",
+        "location": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.5.7/ArduCopter/events.cpp",
+        "version": "Copter-4.5.7",
+        "sha256": "62992c7e68cf184a7e07b9204497613cb41a3a8ed51ec4aab966ee04d5737cfe",
+        "license": "GPL-3.0-or-later"
+      },
+      {
+        "source_id": "ap_ekf_check.cpp",
+        "location": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.5.7/ArduCopter/ekf_check.cpp",
+        "version": "Copter-4.5.7",
+        "sha256": "77b7ea17f191f2e26cbf9439c0b666377d0b035ae45d9d26ba8e68e18e30d183",
+        "license": "GPL-3.0-or-later"
+      },
+      {
+        "source_id": "ap_fence.cpp",
+        "location": "https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.5.7/ArduCopter/fence.cpp",
+        "version": "Copter-4.5.7",
+        "sha256": "5b757c98f26b080f2b081f76186c622027cbb7bb0e56d07643263b1736a7832a",
+        "license": "GPL-3.0-or-later"
+      }
+    ],
+    "verification_status": {
+      "status": "source_checked",
+      "evidence_refs": [
+        "ap_backend.cpp",
+        "ap_params.cpp",
+        "ap_monitor.cpp",
+        "ap_events.cpp",
+        "ap_ekf_check.cpp",
+        "ap_fence.cpp"
+      ],
+      "scope": "Source inspection only; state machine, parameter resolution, actions and recovery not executable",
+      "limitations": [
+        "UNSUPPORTED: complete official mechanism is not representable by current engine",
+        "No live-flight or physical-fault validation"
+      ]
+    },
+    "version": "Copter-4.5.7",
+    "enabled": false
+  }
+]

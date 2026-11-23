@@ -1,0 +1,31 @@
+{
+  "batch_id": "baseline",
+  "status": "complete",
+  "goal": "兼容性验收",
+  "rule_path": "rules.yaml",
+  "dataset_dir": "datasets",
+  "dataset_total": 1,
+  "items": [
+    {
+      "dataset": "flight.csv",
+      "status": "complete",
+      "validation_status": "passed",
+      "rules_evaluated": 1,
+      "rules_total": 1,
+      "rules_matched": 1,
+      "association_rules": 2,
+      "report_url": "/runs/example",
+      "top_rules": [
+        {
+          "rule_id": "R001",
+          "name": "温度",
+          "match_rate": 0.5
+        }
+      ],
+      "dataset_adaptation": {
+        "ready_count": 1,
+        "rule_count": 1
+      }
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import pytest
+
 from aircraft_agent.common import config
 from aircraft_agent.common.config import (
     LLM_API_PROTOCOL_CHAT_COMPLETIONS,
@@ -9,6 +11,16 @@ from aircraft_agent.common.config import (
     get_settings,
     load_local_env,
 )
+
+
+@pytest.fixture(autouse=True)
+def isolated_model_environment(monkeypatch):
+    # Configuration tests must not consume or print workstation credentials.
+    for name in ("OPENAI_API_KEY", "OPENAI_MODEL", "OPENAI_BASE_URL", "LLM_API_KEY", "LLM_MODEL",
+                 "LLM_BASE_URL", "DASHSCOPE_API_KEY", "BAILIAN_API_KEY", "BAILIAN_MODEL",
+                 "DASHSCOPE_MODEL", "BAILIAN_BASE_URL", "DASHSCOPE_BASE_URL"):
+        monkeypatch.setenv(name, "")
+    monkeypatch.setattr(config, "_ENV_LOADED", True)
 
 
 def test_bailian_config(monkeypatch) -> None:

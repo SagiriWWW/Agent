@@ -62,6 +62,7 @@ class ToolExecutor:
         # registry 是模型工具名到本地函数的唯一映射表。
         # 新增工具时，记得同时更新 OPENAI_TOOL_SCHEMAS 和这里。
         self.registry = {
+            "search_fault_knowledge": self.search_fault_knowledge,
             "profile_dataset": self.profile_dataset,
             "parse_rule_library": self.parse_rule_library,
             "validate_rule_library": self.validate_rule_library,
@@ -154,6 +155,15 @@ class ToolExecutor:
             if name == "write_report":
                 result = self.write_report(**arguments)
         return result
+
+    def search_fault_knowledge(self, query: str, aircraft_type: str | None = None,
+                               system: str | None = None, component: str | None = None,
+                               source_type: str | None = None, top_k: int = 5, *,
+                               engine_type: str | None = None, fault_type: str | None = None,
+                               source: str | None = None) -> dict[str, Any]:
+        from aircraft_agent.knowledge.retrieval import search_fault_knowledge
+        return search_fault_knowledge(query, aircraft_type, system, component, source_type,
+                                      top_k, engine_type=engine_type, fault_type=fault_type, source=source)
 
     def _dataset_id(self, dataset_id: str | None = None) -> str:
         """Resolve an optional dataset_id to a valid uploaded dataset file id."""

@@ -1,0 +1,9 @@
+{
+  "batch_id": "baseline",
+  "status": "running",
+  "goal": "兼容性验收",
+  "rule_path": "rules.yaml",
+  "dataset_dir": "datasets",
+  "dataset_total": 1,
+  "items": []
+}
