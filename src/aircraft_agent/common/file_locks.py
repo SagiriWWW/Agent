@@ -21,13 +21,13 @@ else:
         handle = msvcrt.get_osfhandle(fd)
         overlapped = pywintypes.OVERLAPPED()
         if operation == LOCK_UN:
-            win32file.UnlockFileEx(handle, 0, 0xFFFFFFFF, 0xFFFFFFFF, overlapped)
+            win32file.UnlockFileEx(handle, 0xFFFFFFFF, 0xFFFFFFFF, overlapped)
             return
         flags = win32con.LOCKFILE_EXCLUSIVE_LOCK
         if operation & LOCK_NB:
             flags |= win32con.LOCKFILE_FAIL_IMMEDIATELY
         try:
-            win32file.LockFileEx(handle, flags, 0, 0xFFFFFFFF, 0xFFFFFFFF, overlapped)
+            win32file.LockFileEx(handle, flags, 0xFFFFFFFF, 0xFFFFFFFF, overlapped)
         except pywintypes.error as exc:
             if exc.winerror == 33:
                 raise BlockingIOError(errno.EWOULDBLOCK, "file is locked") from exc

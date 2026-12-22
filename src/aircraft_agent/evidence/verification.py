@@ -232,7 +232,8 @@ def read_evidence_snapshot(
 ) -> tuple[dict[str, Any] | list[Any] | None, dict[str, Any]]:
     """Read once and return raw contents plus their strict, read-only verdict."""
     try:
-        return _read_snapshot_fd(os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", os.O_BINARY if os.name == "nt" else 0)))
+        flags = os.O_BINARY if os.name == "nt" else os.O_NONBLOCK
+        return _read_snapshot_fd(os.open(path, os.O_RDONLY | flags))
     except OSError as exc:
         return None, _io_error(exc)
     except ValueError:
