@@ -5,7 +5,10 @@ $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP "Aircraft Agent smoke $variant"
 $port = 18765
 $base = "http://127.0.0.1:$port"
 if ($Executable) {
-    $launcher = (Resolve-Path $Executable).Path
+    $launcher = Join-Path $env:RUNNER_TEMP 'Aircraft Agent standalone.exe'
+    Copy-Item $Executable $launcher
+    $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+    Remove-Item Env:PYTHONHOME,Env:PYTHONPATH -ErrorAction SilentlyContinue
     $demo = @('--demo')
     $web = @('--no-browser', '--port', "$port")
 } else {
