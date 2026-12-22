@@ -1,6 +1,6 @@
 """Append-only v2 cases, source-verified evidence and explicit human review."""
 import copy
-import fcntl
+from aircraft_agent.common import file_locks as fcntl
 import json
 import re
 import uuid

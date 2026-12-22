@@ -1,5 +1,5 @@
 """Immutable definitions and serialized activation events (local filesystem)."""
-import fcntl
+from aircraft_agent.common import file_locks as fcntl
 import json
 from pathlib import Path
 from aircraft_agent.knowledge.ingestion import canonical,write_once,digest

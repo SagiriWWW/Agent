@@ -232,7 +232,7 @@ def read_evidence_snapshot(
 ) -> tuple[dict[str, Any] | list[Any] | None, dict[str, Any]]:
     """Read once and return raw contents plus their strict, read-only verdict."""
     try:
-        return _read_snapshot_fd(os.open(path, os.O_RDONLY | os.O_NONBLOCK))
+        return _read_snapshot_fd(os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", os.O_BINARY if os.name == "nt" else 0)))
     except OSError as exc:
         return None, _io_error(exc)
     except ValueError:
@@ -255,6 +255,9 @@ def verify_run_evidence(storage_dir: Path, run_id: str) -> dict[str, Any]:
         return _error("path_rejected", "run_id 必须为 1–128 位字母、数字、下划线或连字符，且以字母或数字开头。")
     try:
         root = storage_dir.resolve(strict=True)
+        if os.name == "nt":
+            from aircraft_agent.evidence.windows_snapshot import read_snapshot
+            return verify_evidence_snapshot_bytes(read_snapshot(root, run_id))[1]
         root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
             run_fd = os.open(run_id, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=root_fd)

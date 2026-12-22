@@ -1,7 +1,7 @@
 """Persistent, model-routed conversations over approved local data tools."""
 from __future__ import annotations
 
-import fcntl
+from aircraft_agent.common import file_locks as fcntl
 import hashlib
 import io
 import json

@@ -5,7 +5,7 @@ Only explicit build downloads model weights. Queries require a local cache.
 
 from __future__ import annotations
 import json
-import fcntl
+from aircraft_agent.common import file_locks as fcntl
 import os
 import uuid
 from functools import lru_cache

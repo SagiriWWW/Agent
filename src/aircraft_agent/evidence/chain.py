@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 from typing import Any
@@ -268,10 +269,14 @@ class EvidenceStore:
         from aircraft_agent.evidence.storage import EvidenceStorage, STORAGE_MODE
         self.run_dir = Path(run_dir)
         self.path = self.run_dir / "evidence_chain.json"
-        self._storage = EvidenceStorage(self.run_dir)
+        if os.name == "nt":
+            from aircraft_agent.evidence.windows_snapshot import WindowsSnapshotStorage
+            self._storage = WindowsSnapshotStorage(self.run_dir)
+        else:
+            self._storage = EvidenceStorage(self.run_dir)
         self.nodes: list[EvidenceNode] = []
         self.tail_node_ids: list[str] = []
-        if self._storage.mode == STORAGE_MODE:
+        if self._storage.mode in {STORAGE_MODE, "windows_snapshot"}:
             self._sync_committed_memory()
         elif self.path.exists():
             self._load_existing()

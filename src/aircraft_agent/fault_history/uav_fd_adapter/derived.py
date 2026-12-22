@@ -2,7 +2,7 @@
 import io
 import json
 import re
-import fcntl
+from aircraft_agent.common import file_locks as fcntl
 import threading
 from datetime import datetime,timezone
 from pathlib import Path
