@@ -21,7 +21,7 @@ MODE = "windows_snapshot"
 
 @contextmanager
 def _open_windows_path(path: Path, *, directory: bool = False):
-    flags = win32con.FILE_FLAG_OPEN_REPARSE_POINT
+    flags = win32file.FILE_FLAG_OPEN_REPARSE_POINT
     sharing = win32con.FILE_SHARE_READ | win32con.FILE_SHARE_WRITE
     if directory:
         flags |= win32con.FILE_FLAG_BACKUP_SEMANTICS
@@ -95,7 +95,9 @@ class WindowsSnapshotStorage:
         if isinstance(raw, dict) and raw.get("storage_mode") == MODE:
             tail = raw.get("tail_node_ids")
             if verdict["status"] != "pass" or not isinstance(tail, list) or len(tail) > 1 or any(
-                node_id not in {node["node_id"] for node in raw["nodes"]} for node_id in tail
+                not isinstance(node_id, str)
+                or node_id not in {node["node_id"] for node in raw["nodes"]}
+                for node_id in tail
             ):
                 raise EvidenceStorageError("Windows 证据快照校验失败。")
         elif raw is None:
