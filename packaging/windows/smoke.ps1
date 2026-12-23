@@ -40,11 +40,16 @@ try {
     if ($settingsPage.StatusCode -ne 200 -or $settingsPage.Content -notmatch 'name="model"') {
         throw 'Model settings form missing'
     }
+    if ($settingsPage.Headers['Referrer-Policy'] -ne 'same-origin') {
+        throw 'Settings form must preserve the same-origin browser Origin header'
+    }
     $modelForm = @{
         model = 'aircraft-smoke-model'
         base_url = 'http://127.0.0.1:1/v1'
         api_key = 'aircraft-smoke-key'
     }
+    $blocked = Invoke-WebRequest "$base/settings/model" -Method Post -Headers @{Origin = 'null'} -Body $modelForm -SkipHttpErrorCheck
+    if ($blocked.StatusCode -ne 403) { throw 'Null-origin model settings submission was accepted' }
     $saved = Invoke-WebRequest "$base/settings/model" -Method Post -Headers @{Origin = $base} -Body $modelForm
     if ($saved.StatusCode -ne 200 -or $saved.Content -notmatch 'aircraft-smoke-model' -or
         $saved.Content -match 'aircraft-smoke-key') { throw 'Model settings were not saved safely' }

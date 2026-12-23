@@ -15,7 +15,8 @@ from aircraft_agent.common.utils import read_json, write_json
 
 MODEL_SETTINGS_PATH = Path("model-settings.json")
 DEFAULT_BASE_URL = "https://api.openai.com/v1"
-HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
+# Browser form POSTs need a same-origin Origin header for the local save check.
+HEADERS = {"Cache-Control": "no-store", "Referrer-Policy": "same-origin",
            "X-Frame-Options": "DENY"}
 
 
