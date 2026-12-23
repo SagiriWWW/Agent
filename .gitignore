@@ -36,3 +36,6 @@ dist/
 
 # Local corpora, indexes, and acquired flight data are not part of this release.
 /data/
+
+/model-settings.json
+/model-settings.lock

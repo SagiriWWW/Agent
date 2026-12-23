@@ -37,6 +37,7 @@ from aircraft_agent.evidence.verification import HTTP_STATUS, verify_run_evidenc
 from aircraft_agent.interface.evidence_page import evidence_page_body, evidence_url
 from aircraft_agent.interface.progress_page import progress_page_body
 from aircraft_agent.interface.chat_page import PAGE as WORKBENCH_PAGE, chat_router
+from aircraft_agent.interface.model_settings import conversation_settings, model_settings_router
 from aircraft_agent.interface.report_page import render_saved_report
 from aircraft_agent.common.models import StoredFile
 from aircraft_agent.telemetry.reporting import markdown_to_html
@@ -836,4 +837,5 @@ def rule_versions_compare(base_batch_id: str, candidate_batch_id: str) -> str:
     return _page("规则版本对比", f"<section class='panel'>{_json_block(comparison)}</section>")
 
 
-app.include_router(chat_router(lambda: store, lambda: settings, _rehydrate_run_context))
+app.include_router(model_settings_router(lambda: settings, _page))
+app.include_router(chat_router(lambda: store, lambda: conversation_settings(settings), _rehydrate_run_context))

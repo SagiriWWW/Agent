@@ -36,6 +36,20 @@ try {
     }
     if (-not $ready) { throw 'Server startup timed out' }
     if ((Invoke-WebRequest "$base/workbench-assets/workbench.js").StatusCode -ne 200) { throw 'Missing JS asset' }
+    $settingsPage = Invoke-WebRequest "$base/settings/model"
+    if ($settingsPage.StatusCode -ne 200 -or $settingsPage.Content -notmatch 'name="model"') {
+        throw 'Model settings form missing'
+    }
+    $modelForm = @{
+        model = 'aircraft-smoke-model'
+        base_url = 'http://127.0.0.1:1/v1'
+        api_key = 'aircraft-smoke-key'
+    }
+    $saved = Invoke-WebRequest "$base/settings/model" -Method Post -Headers @{Origin = $base} -Body $modelForm
+    if ($saved.StatusCode -ne 200 -or $saved.Content -notmatch 'aircraft-smoke-model' -or
+        $saved.Content -match 'aircraft-smoke-key') { throw 'Model settings were not saved safely' }
+    $config = Get-Content (Join-Path $env:LOCALAPPDATA 'Aircraft Agent/model-settings.json') -Raw | ConvertFrom-Json
+    if ($config.model -ne 'aircraft-smoke-model') { throw 'Model settings were not persisted' }
     $proof = Invoke-RestMethod "$base/api/runs/$($run.Name)/evidence/verify"
     if ($proof.status -ne 'pass' -or $proof.node_count -lt 2) { throw 'Demo evidence verification failed' }
     $chat = Invoke-RestMethod "$base/api/chats" -Method Post
@@ -43,7 +57,7 @@ try {
     Invoke-RestMethod "$base/api/chats/$($chat.id)/attachments" -Method Post -Form @{file = $csv}
     $detail = Invoke-RestMethod "$base/api/chats/$($chat.id)"
     if ($detail.attachments.Count -ne 1) { throw 'CSV upload was not persisted' }
-    Write-Host "Windows smoke passed: demo report, $($proof.node_count) evidence nodes, workbench and CSV upload"
+    Write-Host "Windows smoke passed: demo report, $($proof.node_count) evidence nodes, workbench, model settings and CSV upload"
 }
 finally {
     if (-not $process.HasExited) { taskkill /PID $process.Id /T /F | Out-Null }
